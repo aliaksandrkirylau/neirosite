@@ -4,4 +4,4 @@
 
 Сайт: https://aliaksandrkirylau.github.io/neirosite/
 
-Чистые HTML/CSS/JS, без сборки. Розыгрыш (приз, условия, дата в `data-deadline`), герои и видео правятся прямо в `index.html`.
+Чистые HTML/CSS/JS, без сборки. Герои, эпизоды и видео правятся прямо в `index.html`.

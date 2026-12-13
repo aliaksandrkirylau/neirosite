@@ -224,40 +224,6 @@
     if (e.key === "ArrowRight") $("#lbNext").click();
   });
 
-  /* ---------- Countdown ---------- */
-  const cd = $("#countdown");
-  const deadline = new Date(cd.dataset.deadline).getTime();
-  const cdEls = { d: $("#cdD"), h: $("#cdH"), m: $("#cdM"), s: $("#cdS") };
-  function setVal(el, v) {
-    v = String(v).padStart(2, "0");
-    if (el.textContent !== v) { el.textContent = v; el.classList.remove("tick"); void el.offsetWidth; el.classList.add("tick"); }
-  }
-  function tickCd() {
-    let diff = Math.max(0, deadline - Date.now());
-    if (diff === 0) {
-      cd.parentElement.querySelector("p").textContent = "Итоги подведены!";
-      cd.parentElement.querySelector(".muted").textContent = "Смотри имя победителя в сообществе ВК 🎉";
-    }
-    const d = Math.floor(diff / 864e5); diff %= 864e5;
-    const h = Math.floor(diff / 36e5); diff %= 36e5;
-    const m = Math.floor(diff / 6e4); diff %= 6e4;
-    setVal(cdEls.d, d); setVal(cdEls.h, h); setVal(cdEls.m, m); setVal(cdEls.s, Math.floor(diff / 1000));
-  }
-  tickCd(); setInterval(tickCd, 1000);
-
-  /* Confetti */
-  const conf = $(".giveaway__confetti");
-  if (!reduced) {
-    for (let i = 0; i < 36; i++) {
-      const c = document.createElement("i");
-      c.style.left = Math.random() * 100 + "%";
-      c.style.background = COLORS[1 + (i % 4)];
-      c.style.animationDuration = 5 + Math.random() * 6 + "s";
-      c.style.animationDelay = -Math.random() * 10 + "s";
-      conf.appendChild(c);
-    }
-  }
-
   /* ---------- Neuroslop generator ---------- */
   const WHO = ["🍍 Капитан Ананас", "🍌 Банан Бананыч", "🍉 Арбуз Полосатый", "🥥 Кокос Диско", "🥑 Авокадо Косточкин",
     "👽 Пришелец Гоша", "🐈 Кот в очках", "🦈 Акула-философ", "🐸 Лягушка-король", "🦙 Лама-блогер", "🥔 Картошка-шпион",

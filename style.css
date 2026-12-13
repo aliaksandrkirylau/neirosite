@@ -301,31 +301,6 @@ h3 { font-size: 1.15rem; font-weight: 700; }
 .gallery__item:hover img { transform: scale(1.08) rotate(1deg); filter: saturate(1.3); }
 .gallery__item::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 60%, rgba(7, 3, 26, .6)); pointer-events: none; }
 
-/* ===== Giveaway ===== */
-.giveaway {
-  position: relative; overflow: hidden; border-radius: 32px; padding: 56px;
-  display: grid; grid-template-columns: 1.3fr 1fr; gap: 44px; align-items: center;
-  background: linear-gradient(135deg, rgba(139, 92, 246, .28), rgba(255, 60, 172, .18) 60%, rgba(34, 211, 238, .14));
-  border: 1px solid rgba(255, 255, 255, .18);
-  box-shadow: 0 30px 100px rgba(139, 92, 246, .3);
-}
-.giveaway__confetti { position: absolute; inset: 0; pointer-events: none; }
-.giveaway__confetti i { position: absolute; top: -20px; width: 8px; height: 14px; border-radius: 2px; animation: confetti linear infinite; opacity: .8; }
-@keyframes confetti { to { transform: translateY(700px) rotate(720deg); } }
-.giveaway__body, .giveaway__timer { position: relative; }
-.giveaway .lead { margin-bottom: 22px; }
-.giveaway__rules { list-style: none; display: grid; gap: 10px; margin-bottom: 28px; }
-.giveaway__rules li { display: flex; align-items: center; gap: 12px; font-weight: 600; }
-.giveaway__rules span { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, .12); font-weight: 800; font-size: .85rem; flex: none; }
-.giveaway__timer { text-align: center; padding: 30px; border-radius: 24px; background: rgba(7, 3, 26, .55); border: 1px solid var(--line); }
-.giveaway__timer > p:first-child { font-weight: 800; letter-spacing: .1em; text-transform: uppercase; font-size: .8rem; color: var(--cyan); }
-.countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 18px 0; }
-.countdown div { padding: 14px 4px; border-radius: 16px; background: rgba(255, 255, 255, .06); border: 1px solid var(--line); }
-.countdown b { display: block; font-family: var(--display); font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 900; font-variant-numeric: tabular-nums; }
-.countdown span { font-size: .75rem; color: var(--muted); }
-.countdown b.tick { animation: tick .4s; }
-@keyframes tick { 0% { transform: translateY(-6px); opacity: .3; } 100% { transform: none; opacity: 1; } }
-
 /* ===== Generator ===== */
 .gen-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; }
 .gen, .callsign { padding: 34px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
@@ -441,7 +416,6 @@ h3 { font-size: 1.15rem; font-weight: 700; }
   .stats { grid-template-columns: repeat(2, 1fr); justify-items: center; }
   .hero__cover { aspect-ratio: 16 / 9; }
   .scroll-hint { display: none; }
-  .giveaway { grid-template-columns: 1fr; padding: 34px 24px; }
   .gen-grid, .videos, .steps { grid-template-columns: 1fr; }
   .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 170px; }
 }
