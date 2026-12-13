@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Фруктовый космос — НЕЙРОСЛОП ГОЛОВНОГО МОЗГА</title>
+  <meta name="description" content="Фруктовые космонавты, нейросетевые сериалы и самые странные картинки, придуманные нейросетью. Официальный сайт сообщества «НЕЙРОСЛОП ГОЛОВНОГО МОЗГА».">
+  <meta property="og:title" content="Фруктовый космос — НЕЙРОСЛОП ГОЛОВНОГО МОЗГА">
+  <meta property="og:description" content="Место, где фрукты становятся космонавтами, а скуке нет места. Сериалы, герои, розыгрыш и генератор нейрослопа.">
+  <meta property="og:image" content="https://aliaksandrkirylau.github.io/neirosite/assets/cover.jpg">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#07031a">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍍</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+  <!-- ===== NAV ===== -->
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__logo">
+      <img src="assets/avatar.jpg" alt="" width="40" height="40">
+      <span>НЕЙРО<b>СЛОП</b></span>
+    </a>
+    <nav class="nav__links" id="navLinks">
+      <a href="#about">О нас</a>
+      <a href="#crew">Экипаж</a>
+      <a href="#series">Сериал</a>
+      <a href="#giveaway">Розыгрыш</a>
+      <a href="#generator">Генератор</a>
+      <a href="#videos">Видео</a>
+    </nav>
+    <a class="btn btn--small btn--glow magnetic" href="https://vk.ru/club242388160" target="_blank" rel="noopener">В сообщество</a>
+    <button class="nav__burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+  </header>
+
+  <main id="top">
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="hero__floaters" aria-hidden="true">
+        <span style="--x:8%;--y:22%;--d:0s;--s:1.2">🍍</span>
+        <span style="--x:88%;--y:18%;--d:-2s;--s:1">🍌</span>
+        <span style="--x:14%;--y:72%;--d:-4s;--s:.9">🍉</span>
+        <span style="--x:82%;--y:70%;--d:-1s;--s:1.1">🥥</span>
+        <span style="--x:50%;--y:8%;--d:-3s;--s:.7">🥑</span>
+        <span style="--x:70%;--y:42%;--d:-5s;--s:.6">👽</span>
+        <span style="--x:28%;--y:40%;--d:-6s;--s:.6">🛸</span>
+        <span style="--x:94%;--y:46%;--d:-2.5s;--s:.7">🪐</span>
+      </div>
+
+      <div class="hero__content">
+        <p class="hero__kicker reveal"><span class="dot"></span> Сообщество ВКонтакте · нейросетевые сериалы</p>
+        <h1 class="hero__title">
+          <span class="glitch" data-text="ФРУКТОВЫЙ">ФРУКТОВЫЙ</span>
+          <span class="hero__title-grad">КОСМОС</span>
+        </h1>
+        <p class="hero__sub reveal">Место, где фрукты становятся космонавтами, обычные вещи превращаются в&nbsp;невероятные приключения, а&nbsp;скуке просто нет места&nbsp;😎</p>
+        <div class="hero__actions reveal">
+          <a class="btn btn--glow magnetic launch" href="https://vk.ru/club242388160" target="_blank" rel="noopener">🚀 Вступить в экипаж</a>
+          <a class="btn btn--ghost magnetic" href="#series">Смотреть сериал</a>
+        </div>
+        <ul class="stats reveal">
+          <li><b data-count="61" data-suffix="+">0</b><span>в экипаже</span></li>
+          <li><b data-count="5">0</b><span>фруктов-космонавтов</span></li>
+          <li><b>∞</b><span>безумных идей</span></li>
+          <li><b data-count="100" data-suffix="%">0</b><span>нейрослопа</span></li>
+        </ul>
+      </div>
+
+      <div class="hero__cover reveal" data-tilt>
+        <img src="assets/cover.jpg" alt="Фруктовые космонавты смотрят на планету — обложка сообщества «Космос»">
+        <div class="hero__cover-shine"></div>
+      </div>
+
+      <a href="#about" class="scroll-hint" aria-label="Листать вниз"><span></span></a>
+    </section>
+
+    <!-- ===== MARQUEE ===== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>ПУТЕШЕСТВИЯ</span><i>✦</i><span>ПРИКЛЮЧЕНИЯ</span><i>✦</i><span>БЕСКОНЕЧНЫЙ КОСМОС</span><i>✦</i><span>НЕЙРОСЛОП</span><i>✦</i><span>ФРУКТЫ В СКАФАНДРАХ</span><i>✦</i>
+        <span>ПУТЕШЕСТВИЯ</span><i>✦</i><span>ПРИКЛЮЧЕНИЯ</span><i>✦</i><span>БЕСКОНЕЧНЫЙ КОСМОС</span><i>✦</i><span>НЕЙРОСЛОП</span><i>✦</i><span>ФРУКТЫ В СКАФАНДРАХ</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="section" id="about">
+      <div class="section__head reveal">
+        <p class="eyebrow">🌠 Что тебя здесь ждёт</p>
+        <h2>Эй, космический путешественник!<br><span class="grad">Рады видеть тебя на борту</span></h2>
+        <p class="lead">«НЕЙРОСЛОП ГОЛОВНОГО МОЗГА» — самые странные и непонятные картинки, придуманные нейросетью. А ещё целая вселенная со своими героями и сюжетами.</p>
+      </div>
+      <div class="features">
+        <article class="feature reveal" data-tilt>
+          <div class="feature__icon">🚀</div>
+          <h3>Космические сериалы</h3>
+          <p>Собственные приключенческие истории с продолжением: новые герои, неожиданные повороты и целые миры.</p>
+        </article>
+        <article class="feature reveal" data-tilt>
+          <div class="feature__icon">🍉</div>
+          <h3>Невероятные персонажи</h3>
+          <p>Фруктовые космонавты, странные существа и планеты, которых ты точно не встретишь в обычной жизни.</p>
+        </article>
+        <article class="feature reveal" data-tilt>
+          <div class="feature__icon">🪐</div>
+          <h3>Красивые подборки</h3>
+          <p>Яркие картинки, фантастические миры и визуальные истории, которые хочется рассматривать часами.</p>
+        </article>
+        <article class="feature reveal" data-tilt>
+          <div class="feature__icon">👽</div>
+          <h3>Неожиданные приключения</h3>
+          <p>Здесь возможно всё. Главное правило — чем безумнее идея, тем интереснее результат!</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== CREW ===== -->
+    <section class="section" id="crew">
+      <div class="section__head reveal">
+        <p class="eyebrow">🧑‍🚀 Экипаж корабля</p>
+        <h2>Познакомься с <span class="grad">героями</span></h2>
+        <p class="lead">Пятеро отважных фруктов, которые однажды надели скафандры и решили, что салат — это не их судьба.</p>
+      </div>
+      <div class="crew">
+        <article class="hero-card reveal" style="--c:#ffd23f">
+          <div class="hero-card__emoji">🍍</div>
+          <p class="hero-card__role">Капитан</p>
+          <h3>Ананас</h3>
+          <p>Всегда указывает путь и первым втыкает флаг в неизведанную планету. Корона на голове — не для красоты.</p>
+          <p class="hero-card__power">Суперсила: <b>непоколебимая харизма</b></p>
+        </article>
+        <article class="hero-card reveal" style="--c:#fff07a">
+          <div class="hero-card__emoji">🍌</div>
+          <p class="hero-card__role">Пилот</p>
+          <h3>Банан Бананыч</h3>
+          <p>Не снимает тёмные очки даже в чёрной дыре. Посадит корабль куда угодно — главное, не на кожуру.</p>
+          <p class="hero-card__power">Суперсила: <b>фирменный изгиб траектории</b></p>
+        </article>
+        <article class="hero-card reveal" style="--c:#7cff6b">
+          <div class="hero-card__emoji">🍉</div>
+          <p class="hero-card__role">Бортинженер</p>
+          <h3>Арбуз Полосатый</h3>
+          <p>Самый крепкий в команде. Чинит двигатели, реакторы и настроение — особенно в жаркий день.</p>
+          <p class="hero-card__power">Суперсила: <b>броня из корки</b></p>
+        </article>
+        <article class="hero-card reveal" style="--c:#ff3cac">
+          <div class="hero-card__emoji">🥥</div>
+          <p class="hero-card__role">Связист и диджей</p>
+          <h3>Кокос Диско</h3>
+          <p>Ловит сигналы пришельцев и тут же делает из них ремикс. Неоновые очки — для связи с другими галактиками.</p>
+          <p class="hero-card__power">Суперсила: <b>межгалактические биты</b></p>
+        </article>
+        <article class="hero-card reveal" style="--c:#22d3ee">
+          <div class="hero-card__emoji">🥑</div>
+          <p class="hero-card__role">Штурман</p>
+          <h3>Авокадо Косточкин</h3>
+          <p>Прокладывает маршруты по звёздным картам и всегда знает, где ближайшая пляжная вечеринка.</p>
+          <p class="hero-card__power">Суперсила: <b>внутренний стержень</b></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== SERIES ===== -->
+    <section class="section" id="series">
+      <div class="section__head reveal">
+        <p class="eyebrow">📺 Сезон 1</p>
+        <h2>Сериал «<span class="grad">Фруктовый космос</span>»</h2>
+        <p class="lead">Кадры идут по порядку — листай слева направо и не пропусти важные события. Нажми на кадр, чтобы рассмотреть его поближе.</p>
+      </div>
+
+      <div class="timeline" id="timeline">
+        <div class="timeline__line"><div class="timeline__fill" id="timelineFill"></div></div>
+        <div class="timeline__track">
+          <article class="episode reveal">
+            <button class="episode__img" data-lightbox="assets/rocket.jpg" data-caption="Эпизод 1 · Старт">
+              <img src="assets/rocket.jpg" alt="Экипаж фруктов на стартовой площадке у ракеты" loading="lazy">
+            </button>
+            <p class="episode__num">Эпизод 1</p>
+            <h3>Старт</h3>
+            <p>Обратный отсчёт, рёв двигателей и пришелец-зайцем на борту. Экипаж покидает орбитальную базу.</p>
+          </article>
+          <article class="episode reveal">
+            <button class="episode__img" data-lightbox="assets/cover.jpg" data-caption="Эпизод 2 · Новая планета">
+              <img src="assets/cover.jpg" alt="Фрукты-космонавты смотрят на планету" loading="lazy">
+            </button>
+            <p class="episode__num">Эпизод 2</p>
+            <h3>Новая планета</h3>
+            <p>Впереди — бескрайняя голубая планета. Капитан Ананас уже знает, куда лететь.</p>
+          </article>
+          <article class="episode reveal">
+            <button class="episode__img" data-lightbox="assets/flag.jpg" data-caption="Эпизод 3 · Флаг">
+              <img src="assets/flag.jpg" alt="Фрукты водружают флаг на скале" loading="lazy">
+            </button>
+            <p class="episode__num">Эпизод 3</p>
+            <h3>Флаг</h3>
+            <p>Маленький шаг для фрукта — огромный скачок для всего фруктового сада.</p>
+          </article>
+          <article class="episode reveal">
+            <button class="episode__img" data-lightbox="assets/ufo.jpg" data-caption="Эпизод 4 · Контакт">
+              <img src="assets/ufo.jpg" alt="Пришелец спускается из летающей тарелки к фруктам" loading="lazy">
+            </button>
+            <p class="episode__num">Эпизод 4</p>
+            <h3>Контакт</h3>
+            <p>Из летающей тарелки в луче света спускается гость. Друг или враг?</p>
+          </article>
+          <article class="episode reveal">
+            <button class="episode__img" data-lightbox="assets/aliens-city.jpg" data-caption="Эпизод 5 · Неоновый город">
+              <img src="assets/aliens-city.jpg" alt="Ананас даёт пять пришельцу в неоновом городе" loading="lazy">
+            </button>
+            <p class="episode__num">Эпизод 5</p>
+            <h3>Неоновый город</h3>
+            <p>Друг! Экипаж попадает в столицу пришельцев, где главное приветствие — «дай пять».</p>
+          </article>
+          <article class="episode reveal">
+            <button class="episode__img" data-lightbox="assets/beach.jpg" data-caption="Эпизод 6 · Good Vibes">
+              <img src="assets/beach.jpg" alt="Фрукты танцуют на пляжной вечеринке" loading="lazy">
+            </button>
+            <p class="episode__num">Эпизод 6</p>
+            <h3>Good Vibes</h3>
+            <p>Миссия выполнена — время для пляжной вечеринки. Но надолго ли?..</p>
+          </article>
+          <article class="episode episode--soon reveal">
+            <div class="episode__img episode__img--soon"><span>???</span></div>
+            <p class="episode__num">Эпизод 7</p>
+            <h3>Продолжение следует…</h3>
+            <p>Новые серии выходят в сообществе. Включи уведомления, чтобы узнать первым!</p>
+            <a class="btn btn--small btn--ghost" href="https://vk.ru/wall-242388160" target="_blank" rel="noopener">Смотреть на стене →</a>
+          </article>
+        </div>
+      </div>
+      <div class="timeline__nav">
+        <button class="round-btn" id="tlPrev" aria-label="Назад">←</button>
+        <button class="round-btn" id="tlNext" aria-label="Вперёд">→</button>
+      </div>
+    </section>
+
+    <!-- ===== HOW TO WATCH ===== -->
+    <section class="section section--narrow" id="how">
+      <div class="section__head reveal">
+        <p class="eyebrow">📖 Инструкция для экипажа</p>
+        <h2>Как смотреть <span class="grad">наши сериалы</span></h2>
+      </div>
+      <ol class="steps">
+        <li class="reveal"><span>1</span><div><h3>Эпизоды и части</h3><p>Каждый сериал состоит из отдельных эпизодов или частей.</p></div></li>
+        <li class="reveal"><span>2</span><div><h3>Строго по порядку</h3><p>Фото внутри подборки идут последовательно — смотри их по очереди, чтобы не пропустить важное.</p></div></li>
+        <li class="reveal"><span>3</span><div><h3>Следи за продолжением</h3><p>Если история продолжается — ищи следующую часть в новых публикациях.</p></div></li>
+        <li class="reveal"><span>4</span><div><h3>Новичкам — с начала</h3><p>Только присоединился? Начни с первой части, чтобы познакомиться с героями.</p></div></li>
+      </ol>
+    </section>
+
+    <!-- ===== GALLERY ===== -->
+    <section class="section" id="gallery">
+      <div class="section__head reveal">
+        <p class="eyebrow">🖼 Нейрослоп-галерея</p>
+        <h2>Чем безумнее — <span class="grad">тем лучше</span></h2>
+        <p class="lead">Кот в очках верхом на акуле, креветка в руках, лягушка-король и газета «Как стать успешным». Обычный вторник в нашей ленте.</p>
+      </div>
+      <div class="gallery">
+        <button class="gallery__item gallery__item--big reveal" data-lightbox="assets/neuroslop.jpg" data-caption="Нейрослоп в чистом виде"><img src="assets/neuroslop.jpg" alt="Кот в очках верхом на акуле посреди безумного нейросетевого мира" loading="lazy"></button>
+        <button class="gallery__item reveal" data-lightbox="assets/beach.jpg" data-caption="Good Vibes"><img src="assets/beach.jpg" alt="Фруктовая вечеринка" loading="lazy"></button>
+        <button class="gallery__item reveal" data-lightbox="assets/aliens-city.jpg" data-caption="Город пришельцев"><img src="assets/aliens-city.jpg" alt="Город пришельцев" loading="lazy"></button>
+        <button class="gallery__item reveal" data-lightbox="assets/ufo.jpg" data-caption="Контакт"><img src="assets/ufo.jpg" alt="НЛО" loading="lazy"></button>
+        <button class="gallery__item reveal" data-lightbox="assets/flag.jpg" data-caption="Флаг"><img src="assets/flag.jpg" alt="Флаг" loading="lazy"></button>
+      </div>
+      <div class="center reveal"><a class="btn btn--ghost magnetic" href="https://vk.ru/albums-242388160" target="_blank" rel="noopener">Все альбомы в ВК →</a></div>
+    </section>
+
+    <!-- ===== GIVEAWAY ===== -->
+    <section class="section" id="giveaway">
+      <div class="giveaway reveal">
+        <div class="giveaway__confetti" aria-hidden="true"></div>
+        <div class="giveaway__body">
+          <p class="eyebrow">🎁 Новогодний розыгрыш</p>
+          <h2>Стань <span class="grad">героем сериала</span></h2>
+          <p class="lead">Победитель придумает своего персонажа — любой фрукт, овощ или странное существо, — и он появится в новом эпизоде «Фруктового космоса». А ещё получит персональную нейро-открытку со своим героем.</p>
+          <ul class="giveaway__rules">
+            <li><span>1</span> Подпишись на сообщество</li>
+            <li><span>2</span> Поставь лайк закреплённой записи</li>
+            <li><span>3</span> Сделай репост к себе на стену</li>
+            <li><span>4</span> Напиши в комментариях свой позывной и героя мечты</li>
+          </ul>
+          <a class="btn btn--glow magnetic" href="https://vk.ru/club242388160" target="_blank" rel="noopener">Участвовать в ВК 🎉</a>
+        </div>
+        <div class="giveaway__timer">
+          <p>До подведения итогов</p>
+          <div class="countdown" id="countdown" data-deadline="2026-12-31T20:00:00+03:00">
+            <div><b id="cdD">00</b><span>дней</span></div>
+            <div><b id="cdH">00</b><span>часов</span></div>
+            <div><b id="cdM">00</b><span>минут</span></div>
+            <div><b id="cdS">00</b><span>секунд</span></div>
+          </div>
+          <p class="muted">Итоги — 31 декабря в 20:00 по Москве, в сообществе ВК</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GENERATOR ===== -->
+    <section class="section" id="generator">
+      <div class="section__head reveal">
+        <p class="eyebrow">🎰 Интерактив</p>
+        <h2>Генератор <span class="grad">нейрослопа</span></h2>
+        <p class="lead">Не знаешь, какую историю нам предложить? Жми на кнопку — и нейро-рулетка сама придумает сюжет. Понравилось — неси в комментарии!</p>
+      </div>
+      <div class="gen-grid">
+        <div class="gen reveal">
+          <div class="gen__slots" aria-live="polite">
+            <div class="slot"><span class="slot__label">Кто</span><b id="slotWho">🍍 Ананас</b></div>
+            <div class="slot"><span class="slot__label">Что делает</span><b id="slotWhat">открывает портал</b></div>
+            <div class="slot"><span class="slot__label">Где</span><b id="slotWhere">на Луне</b></div>
+          </div>
+          <p class="gen__result" id="genResult">Нажми кнопку, чтобы запустить нейро-рулетку ✨</p>
+          <div class="gen__actions">
+            <button class="btn btn--glow magnetic" id="genBtn">🎲 Сгенерировать</button>
+            <button class="btn btn--ghost" id="genCopy">Скопировать</button>
+          </div>
+        </div>
+        <div class="callsign reveal">
+          <h3>🛰 Получи позывной</h3>
+          <p>Введи имя — и бортовой компьютер выдаст тебе позывной члена экипажа.</p>
+          <form id="callsignForm" autocomplete="off">
+            <input id="callsignInput" type="text" maxlength="24" placeholder="Твоё имя" aria-label="Твоё имя">
+            <button class="btn btn--small btn--glow" type="submit">Выдать</button>
+          </form>
+          <div class="callsign__badge" id="callsignBadge" hidden>
+            <span class="callsign__emoji" id="callsignEmoji">🍍</span>
+            <div><small>Позывной</small><b id="callsignText"></b></div>
+          </div>
+          <p class="muted">Оставь позывной в комментариях — теперь ты часть экипажа!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== VIDEOS ===== -->
+    <section class="section" id="videos">
+      <div class="section__head reveal">
+        <p class="eyebrow">🎬 Кинозал экипажа</p>
+        <h2>Посмотри, <span class="grad">пока ждёшь новую серию</span></h2>
+        <p class="lead">Настоящий космос, как нейросети рисуют картинки и немного фруктового безумия от коллег по цеху.</p>
+      </div>
+      <div class="videos">
+        <article class="video reveal">
+          <button class="video__frame" data-yt="lFiOZqyymUY" aria-label="Смотреть видео">
+            <img src="https://i.ytimg.com/vi/lFiOZqyymUY/hqdefault.jpg" alt="" loading="lazy"><span class="video__play">▶</span>
+          </button>
+          <h3>Путешествие по снимкам «Джеймса Уэбба»</h3>
+          <p>ESA · настоящие космические пейзажи</p>
+        </article>
+        <article class="video reveal">
+          <button class="video__frame" data-yt="CaHzHFZ8pxE" aria-label="Смотреть видео">
+            <img src="https://i.ytimg.com/vi/CaHzHFZ8pxE/hqdefault.jpg" alt="" loading="lazy"><span class="video__play">▶</span>
+          </button>
+          <h3>Астероид Апофис пролетит у Земли в 2029</h3>
+          <p>NASA · визуализация в 4K</p>
+        </article>
+        <article class="video reveal">
+          <button class="video__frame" data-yt="SVcsDDABEkM" aria-label="Смотреть видео">
+            <img src="https://i.ytimg.com/vi/SVcsDDABEkM/hqdefault.jpg" alt="" loading="lazy"><span class="video__play">▶</span>
+          </button>
+          <h3>Как нейросети рисуют картинки</h3>
+          <p>Vox · AI art, explained (англ.)</p>
+        </article>
+        <article class="video reveal">
+          <button class="video__frame" data-yt="6ybnSrWvuk0" aria-label="Смотреть видео">
+            <img src="https://i.ytimg.com/vi/6ybnSrWvuk0/hqdefault.jpg" alt="" loading="lazy"><span class="video__play">▶</span>
+          </button>
+          <h3>Фруктовые AI-приключения</h3>
+          <p>Fruit Squad TV · нейро-анимация</p>
+        </article>
+      </div>
+      <div class="center reveal"><a class="btn btn--ghost magnetic" href="https://vk.ru/videos-242388160" target="_blank" rel="noopener">Видео сообщества в ВК →</a></div>
+    </section>
+
+    <!-- ===== FINAL CTA ===== -->
+    <section class="final">
+      <div class="final__planet" aria-hidden="true"></div>
+      <div class="final__content reveal">
+        <p class="eyebrow">💬 Давай познакомимся</p>
+        <h2>Пристегни ремни.<br><span class="grad">Нас ждёт кое-что невероятное</span></h2>
+        <p class="lead">Напиши в комментариях, какого героя хочешь увидеть в следующем приключении, предложи безумную историю или просто оставь позывной.</p>
+        <div class="hero__actions">
+          <a class="btn btn--glow btn--big magnetic launch" href="https://vk.ru/club242388160" target="_blank" rel="noopener">🚀 Перейти в сообщество</a>
+          <a class="btn btn--ghost magnetic" href="https://vk.ru/im?sel=-242388160" target="_blank" rel="noopener">Написать админу</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__brand">
+      <img src="assets/avatar.jpg" alt="" width="36" height="36">
+      <div><b>НЕЙРОСЛОП ГОЛОВНОГО МОЗГА</b><small>Фруктовый космос — место, где приключения не заканчиваются 🌌</small></div>
+    </div>
+    <nav class="footer__links">
+      <a href="https://vk.ru/club242388160" target="_blank" rel="noopener">ВКонтакте</a>
+      <a href="https://vk.ru/wall-242388160" target="_blank" rel="noopener">Посты</a>
+      <a href="https://vk.ru/albums-242388160" target="_blank" rel="noopener">Альбомы</a>
+      <a href="https://vk.ru/videos-242388160" target="_blank" rel="noopener">Видео</a>
+      <a href="#top">Наверх ↑</a>
+    </nav>
+    <p class="footer__copy">Все картинки созданы нейросетью. Ни один фрукт не пострадал. © <span id="year">2026</span></p>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox__close" id="lbClose" aria-label="Закрыть">✕</button>
+    <button class="lightbox__arrow lightbox__arrow--prev" id="lbPrev" aria-label="Предыдущее">←</button>
+    <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+    <button class="lightbox__arrow lightbox__arrow--next" id="lbNext" aria-label="Следующее">→</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
